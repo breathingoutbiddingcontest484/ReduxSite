@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redux - Checkpoint 2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="stars-bg" id="stars"></div>
+
+<header>
+  <a href="index.html">
+    <img src="assets/logo.png" alt="Redux Logo" class="logo-img" onerror="this.style.display='none';document.getElementById('lf').style.display='flex'"/>
+    <div id="lf" style="display:none;width:40px;height:40px;background:linear-gradient(135deg,#0055cc,#00d4ff);border-radius:8px;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-weight:900;color:#fff;font-size:18px;filter:drop-shadow(0 0 8px #00d4ff)">R</div>
+  </a>
+  <nav>
+    <a href="index.html">Lobby</a>
+    <a href="index.html#utility">Utility</a>
+    <a href="index.html#settings">Settings</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-center">
+    <div class="checkpoint-box">
+      <!-- Indicador de passo -->
+      <div class="step-badge">2/2</div>
+
+      <h2>Último Checkpoint</h2>
+      <p>
+        Você está quase lá! Complete o último desafio<br>
+        e sua key será gerada automaticamente.
+      </p>
+
+      <!-- Timer -->
+      <div class="timer-text" id="timer-text">⏳ Aguarde <span id="countdown">5</span> segundos...</div>
+
+      <!--
+        =====================================================
+        COLOQUE AQUI O LINK DO ENCURTADOR (checkpoint 2)
+        =====================================================
+      -->
+      <a id="shortener-btn"
+         href="COLOQUE_SEU_LINK_AQUI"
+         target="_blank"
+         class="btn btn-primary shortener-btn"
+         style="pointer-events:none;opacity:0.5;"
+         onclick="enableNext()">
+        Aguarde...
+      </a>
+
+      <hr class="divider" />
+
+      <div class="lock-note" id="lock-note">🔒 Após completar, sua key será gerada</div>
+  </div>
+</main>
+
+<script>
+// ---- Estrelas ----
+(function() {
+  var c = document.getElementById('stars');
+  for (var i = 0; i < 60; i++) {
+    var s = document.createElement('div');
+    s.className = 'star';
+    s.style.left  = Math.random()*100+'vw';
+    s.style.top   = Math.random()*100+'vh';
+    s.style.setProperty('--dur',   (3+Math.random()*5)+'s');
+    s.style.setProperty('--delay', (Math.random()*6)+'s');
+    c.appendChild(s);
+  }
+})();
+
+// ---- Countdown de 5 segundos antes de liberar o botão do encurtador ----
+var seconds = 5;
+var interval = setInterval(function() {
+  seconds--;
+  document.getElementById('countdown').textContent = seconds;
+  if (seconds <= 0) {
+    clearInterval(interval);
+    var btn = document.getElementById('shortener-btn');
+    btn.textContent = 'Ir para o encurtador';
+    btn.style.pointerEvents = 'auto';
+    btn.style.opacity = '1';
+    document.getElementById('timer-text').textContent = '✅ Clique no botão para continuar';
+  }
+}, 1000);
+
+// ---- Libera o botão "Gerar Key" após clicar no encurtador ----
+function enableNext() {
+  setTimeout(function() {
+    var gb = document.getElementById('generate-btn');
+    gb.style.pointerEvents = 'auto';
+    gb.style.opacity = '1';
+    document.getElementById('lock-note').textContent = '✅ Pronto! Clique em Gerar Key';
+  }, 1500);
+}
+</script>
+
+</body>
+</html>

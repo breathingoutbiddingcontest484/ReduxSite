@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redux - Sua Key</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Animação extra para quando a key aparece */
+    @keyframes keyReveal {
+      0%   { opacity: 0; transform: scale(0.8); filter: blur(8px); }
+      60%  { transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+    .key-appear { animation: keyReveal 0.6s ease both; }
+
+    /* Botão copiar feedback */
+    .copy-feedback {
+      font-size: 13px;
+      color: #00ff88;
+      margin-top: 6px;
+      min-height: 20px;
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars-bg" id="stars"></div>
+
+<header>
+  <a href="index.html">
+    <img src="assets/logo.png" alt="Redux Logo" class="logo-img" onerror="this.style.display='none';document.getElementById('lf').style.display='flex'"/>
+    <div id="lf" style="display:none;width:40px;height:40px;background:linear-gradient(135deg,#0055cc,#00d4ff);border-radius:8px;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-weight:900;color:#fff;font-size:18px;filter:drop-shadow(0 0 8px #00d4ff)">R</div>
+  </a>
+  <nav>
+    <a href="index.html">Lobby</a>
+    <a href="index.html#utility">Utility</a>
+    <a href="index.html#settings">Settings</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-center">
+    <div class="checkpoint-box">
+      <h2 style="font-size:2rem;margin-bottom:14px">🎉 Parabéns!</h2>
+      <p>
+        Você completou todos os checkpoints.<br>
+        Clique no botão abaixo para gerar sua key.
+      </p>
+
+      <!-- Área da key (oculta até gerar) -->
+      <div id="key-area" style="display:none;margin-bottom:20px">
+        <div class="key-label">Sua Key:</div>
+        <div class="key-display key-appear" id="key-value">—</div>
+        <button class="btn btn-outline" style="width:100%;margin-bottom:8px" onclick="copyKey()">Copiar Key</button>
+        <div class="copy-feedback" id="copy-feedback"></div>
+      </div>
+
+      <!-- Botões principais -->
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">
+        <button id="gen-btn" class="btn btn-primary" onclick="generateKey()">Gerar Key</button>
+        <a href="index.html" class="btn btn-outline">Voltar ao Início</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// ---- Estrelas ----
+(function() {
+  var c = document.getElementById('stars');
+  for (var i = 0; i < 60; i++) {
+    var s = document.createElement('div');
+    s.className = 'star';
+    s.style.left  = Math.random()*100+'vw';
+    s.style.top   = Math.random()*100+'vh';
+    s.style.setProperty('--dur',   (3+Math.random()*5)+'s');
+    s.style.setProperty('--delay', (Math.random()*6)+'s');
+    c.appendChild(s);
+  }
+})();
+
+/**
+ * Gera uma key no formato KEYF_(15 caracteres maiúsculos + números)
+ * Exemplo: KEYF_A3K9BX2ZQ1RT5WP
+ */
+function generateKey() {
+  // Caracteres permitidos: letras maiúsculas + números
+  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  var key = 'KEYF_';
+
+  // Gera 15 caracteres aleatórios
+  for (var i = 0; i < 15; i++) {
+    key += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+
+  // Exibe a key com animação
+  var keyValue = document.getElementById('key-value');
+  var keyArea  = document.getElementById('key-area');
+
+  keyValue.textContent = key;
+
+  // Re-dispara a animação removendo e adicionando a classe
+  keyValue.classList.remove('key-appear');
+  void keyValue.offsetWidth; // reflow
+  keyValue.classList.add('key-appear');
+
+  keyArea.style.display = 'block';
+
+  // Muda texto do botão
+  document.getElementById('gen-btn').textContent = 'Gerar Nova Key';
+
+  // Limpa feedback de cópia
+  document.getElementById('copy-feedback').textContent = '';
+}
+
+// ---- Copia a key para o clipboard ----
+function copyKey() {
+  var key = document.getElementById('key-value').textContent;
+  if (!key || key === '—') return;
+
+  navigator.clipboard.writeText(key).then(function() {
+    document.getElementById('copy-feedback').textContent = '✅ Key copiada!';
+    setTimeout(function() {
+      document.getElementById('copy-feedback').textContent = '';
+    }, 2500);
+  }).catch(function() {
+    // Fallback para navegadores antigos
+    var input = document.createElement('input');
+    input.value = key;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+    document.getElementById('copy-feedback').textContent = '✅ Key copiada!';
+  });
+}
+</script>
+
+</body>
+</html>

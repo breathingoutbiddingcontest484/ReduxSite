@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redux - Bem-vindo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Starfield -->
+<div class="stars-bg" id="stars"></div>
+
+<!-- Header fixo -->
+<header>
+  <img src="assets/logo.png" alt="Redux Logo" class="logo-img" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'"/>
+  <div id="logo-fallback" style="display:none;width:40px;height:40px;background:linear-gradient(135deg,#0055cc,#00d4ff);border-radius:8px;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-weight:900;color:#fff;font-size:18px;filter:drop-shadow(0 0 8px #00d4ff)">R</div>
+  <nav>
+    <a href="index.html" class="active">Lobby</a>
+    <a href="#utility" onclick="showSection('utility')">Utility</a>
+    <a href="#settings" onclick="showSection('settings')">Settings</a>
+    <a href="#contact" onclick="showSection('contact')">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== LOBBY SECTION ===== -->
+  <section id="section-lobby">
+    <div class="hero">
+      <h1>Bem-vindo ao Redux</h1>
+      <div class="hero-btns">
+        <a href="checkpoint1.html" class="btn btn-primary">Get Key</a>
+        <button class="btn btn-outline" onclick="showSection('utility')">Download</button>
+      </div>
+    </div>
+
+    <div class="cards-section">
+      <!-- Card Redux Windows -->
+      <div class="card" style="animation-delay:0.1s">
+        <div class="card-img">
+          <img src="assets/pc.png" alt="Redux Windows" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:linear-gradient(135deg,#070f20,#0d1a35);display:flex;align-items:center;justify-content:center;font-size:48px;\'>🖥️</div>'" />
+        </div>
+        <div class="card-body">
+          <div class="card-title">Redux Windows</div>
+          <div class="card-desc">Exploit for Roblox Windows</div>
+          <div class="card-status">
+            Status: <span class="status-dot"></span>
+          </div>
+          <a href="https://work.ink/297O/ReduxWindows" target="_blank" class="btn btn-primary">Download</a>
+        </div>
+      </div>
+
+      <!-- Card Redux Hub -->
+      <div class="card" style="animation-delay:0.25s">
+        <div class="card-img-placeholder">⚙️</div>
+        <div class="card-body">
+          <div class="card-title">Redux Hub</div>
+          <div class="card-desc">Script Hub for Games to Roblox</div>
+          <div class="card-desc" style="margin-bottom:14px">
+            › BloxFruits (Working Soon)<br>› More Game Soon
+          </div>
+          <button class="btn btn-primary" onclick="copyHub()">Copiar Script</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UTILITY SECTION ===== -->
+  <section id="section-utility" style="display:none">
+    <div class="cards-section" style="padding-top:60px">
+      <!-- Card Redux Windows -->
+      <div class="card">
+        <div class="card-img">
+          <img src="assets/pc.png" alt="Redux Windows" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:linear-gradient(135deg,#070f20,#0d1a35);display:flex;align-items:center;justify-content:center;font-size:48px;\'>🖥️</div>'" />
+        </div>
+        <div class="card-body">
+          <div class="card-title">Redux Windows</div>
+          <div class="card-desc">Exploit for Roblox Windows</div>
+          <div class="card-status">Status: <span class="status-dot"></span></div>
+          <a href="https://work.ink/297O/ReduxWindows" target="_blank" class="btn btn-primary">Download</a>
+        </div>
+      </div>
+
+      <!-- Card Redux Hub -->
+      <div class="card">
+        <div class="card-img-placeholder">⚙️</div>
+        <div class="card-body">
+          <div class="card-title">Redux Hub</div>
+          <div class="card-desc">Script Hub for Games to Roblox<br>
+            <span style="font-size:13px;color:var(--text-dim)">› BloxFruits (Working Soon)<br>› More Game Soon</span>
+          </div>
+          <button class="btn btn-primary" style="margin-top:10px" onclick="copyHub()">Copiar Script</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SETTINGS SECTION ===== -->
+  <section id="section-settings" style="display:none">
+    <div class="section-page">
+      <div class="settings-box">
+        <h2>⚙️ Settings</h2>
+
+        <div class="setting-item">
+          <div class="setting-label">🎨 Tema Visual</div>
+          <div class="setting-desc">Escolha o tema visual do site</div>
+          <div class="theme-btns">
+            <button class="theme-btn active" onclick="setTheme('neon')">Neon Azul</button>
+            <button class="theme-btn" onclick="setTheme('dark')">Escuro</button>
+            <button class="theme-btn" onclick="setTheme('purple')">Roxo</button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">🔔 Notificações</div>
+          <div class="setting-desc">Receba alertas sobre atualizações</div>
+          <label class="setting-toggle">
+            <input type="checkbox" class="toggle-check" checked id="notif-toggle" />
+            <span style="font-size:13px;color:var(--text-dim)">Ativado</span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">✨ Animações</div>
+          <div class="setting-desc">Efeitos visuais e partículas</div>
+          <label class="setting-toggle">
+            <input type="checkbox" class="toggle-check" checked id="anim-toggle" />
+            <span style="font-size:13px;color:var(--text-dim)">Ativado</span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">🔄 Atualização Automática</div>
+          <div class="setting-desc">Verificar atualizações automaticamente</div>
+          <label class="setting-toggle">
+            <input type="checkbox" class="toggle-check" checked id="update-toggle" />
+            <span style="font-size:13px;color:var(--text-dim)">Ativado</span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-label">🌐 Idioma</div>
+          <div class="setting-desc">Selecione o idioma da interface</div>
+          <select id="lang-select" onchange="setLanguage(this.value)" style="padding:8px 14px;background:#0a1428;border:1px solid var(--border);color:var(--neon);border-radius:8px;font-family:var(--font-body);font-size:14px;cursor:pointer">
+            <option value="pt-BR">Português (BR)</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div class="settings-btns">
+          <button class="btn btn-primary" onclick="saveSettings()">Salvar Configurações</button>
+          <button class="btn btn-outline" onclick="resetSettings()">Restaurar Padrão</button>
+        </div>
+        <div style="margin-top:14px">
+          <button class="btn btn-outline" onclick="showSection('lobby')">Voltar ao Início</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="section-contact" style="display:none">
+    <div class="section-page">
+      <div class="contact-box">
+        <h2 data-i18n="contact_title">Contact</h2>
+        <p data-i18n="contact_desc">Entre em contato conosco através dos canais abaixo</p>
+
+        <a href="https://discord.gg/YTA3hwc24T" target="_blank" class="contact-link">
+          <div class="contact-icon">💬</div>
+          <div class="contact-info">
+            <strong>Discord</strong>
+            <span>discord.gg/YTA3hwc24T</span>
+          </div>
+        </a>
+
+        <a href="mailto:studiosredux12@gmail.com" class="contact-link">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-info">
+            <strong>Email</strong>
+            <span>studiosredux12@gmail.com</span>
+          </div>
+        </a>
+
+        <a href="https://www.youtube.com/@ReduxStudiosLtd" target="_blank" class="contact-link">
+          <div class="contact-icon">▶️</div>
+          <div class="contact-info">
+            <strong>Canal YouTube</strong>
+            <span>@ReduxStudiosLtd</span>
+          </div>
+        </a>
+
+        <div style="margin-top:24px">
+          <button class="btn btn-outline" onclick="showSection('lobby')" data-i18n="back_home">Voltar ao Início</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ---- Traduções ----
+const translations = {
+  'pt-BR': {
+    'nav_lobby': 'Lobby',
+    'nav_utility': 'Utilitários',
+    'nav_settings': 'Configurações',
+    'nav_contact': 'Contato',
+    'hero_title': 'Bem-vindo ao Redux',
+    'hero_get_key': 'Obter Chave',
+    'hero_download': 'Baixar',
+    'settings_title': '⚙️ Configurações',
+    'settings_theme': '🎨 Tema Visual',
+    'settings_theme_desc': 'Escolha o tema visual do site',
+    'settings_notif': '🔔 Notificações',
+    'settings_notif_desc': 'Receba alertas sobre atualizações',
+    'settings_anim': '✨ Animações',
+    'settings_anim_desc': 'Efeitos visuais e partículas',
+    'settings_update': '🔄 Atualização Automática',
+    'settings_update_desc': 'Verificar atualizações automaticamente',
+    'settings_lang': '🌐 Idioma',
+    'settings_lang_desc': 'Selecione o idioma da interface',
+    'settings_save': 'Salvar Configurações',
+    'settings_reset': 'Restaurar Padrão',
+    'back_home': 'Voltar ao Início',
+    'contact_title': 'Contato',
+    'contact_desc': 'Entre em contato conosco através dos canais abaixo',
+    'status_label': 'Status: ',
+    'copy_script': 'Copiar Script',
+    'script_copied': 'Script copiado para a área de transferência!',
+    'notif_welcome': 'Bem-vindo ao Redux! As notificações estão ativadas.',
+    'notif_saved': 'Configurações salvas com sucesso!'
+  },
+  'en': {
+    'nav_lobby': 'Home',
+    'nav_utility': 'Tools',
+    'nav_settings': 'Settings',
+    'nav_contact': 'Contact Us',
+    'hero_title': 'Welcome to Redux',
+    'hero_get_key': 'Get Key',
+    'hero_download': 'Download',
+    'settings_title': '⚙️ Settings',
+    'settings_theme': '🎨 Visual Theme',
+    'settings_theme_desc': 'Choose the site visual theme',
+    'settings_notif': '🔔 Notifications',
+    'settings_notif_desc': 'Receive alerts about updates',
+    'settings_anim': '✨ Animations',
+    'settings_anim_desc': 'Visual effects and particles',
+    'settings_update': '🔄 Auto Update',
+    'settings_update_desc': 'Check for updates automatically',
+    'settings_lang': '🌐 Language',
+    'settings_lang_desc': 'Select interface language',
+    'settings_save': 'Save Settings',
+    'settings_reset': 'Restore Default',
+    'back_home': 'Back to Home',
+    'contact_title': 'Contact',
+    'contact_desc': 'Contact us through the channels below',
+    'status_label': 'Status: ',
+    'copy_script': 'Copy Script',
+    'script_copied': 'Script copied to clipboard!',
+    'notif_welcome': 'Welcome to Redux! Notifications are enabled.',
+    'notif_saved': 'Settings saved successfully!'
+  }
+};
+
+function showNotification(msg) {
+    if (localStorage.getItem('redux-notif') === 'false') return;
+    
+    const container = document.getElementById('notif-container');
+    if (!container) {
+        const div = document.createElement('div');
+        div.id = 'notif-container';
+        div.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none;';
+        document.body.appendChild(div);
+    }
+    
+    const toast = document.createElement('div');
+    toast.style.cssText = 'background:var(--bg-card2);border:1px solid var(--neon);color:var(--neon);padding:12px 20px;border-radius:8px;box-shadow:var(--neon-glow);font-family:var(--font-body);font-size:14px;pointer-events:auto;animation:slideInRight 0.3s ease forwards;';
+    toast.textContent = msg;
+    
+    document.getElementById('notif-container').appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.animation = 'fadeOut 0.3s ease forwards';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
+// Estilo para notificações
+const style = document.createElement('style');
+style.textContent = `
+@keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+`;
+document.head.appendChild(style);
+
+function updatePageLanguage(lang) {
+  const t = translations[lang];
+  
+  // Nav
+  const navLinks = document.querySelectorAll('nav a');
+  navLinks[0].textContent = t['nav_lobby'];
+  navLinks[1].textContent = t['nav_utility'];
+  navLinks[2].textContent = t['nav_settings'];
+  navLinks[3].textContent = t['nav_contact'];
+
+  // Hero
+  document.querySelector('.hero h1').textContent = t['hero_title'];
+  document.querySelector('.hero .btn-primary').textContent = t['hero_get_key'];
+  document.querySelector('.hero .btn-outline').textContent = t['hero_download'];
+
+  // Settings
+  document.querySelector('#section-settings h2').textContent = t['settings_title'];
+  const labels = document.querySelectorAll('.setting-label');
+  const descs = document.querySelectorAll('.setting-desc');
+  labels[0].textContent = t['settings_theme'];
+  descs[0].textContent = t['settings_theme_desc'];
+  labels[1].textContent = t['settings_notif'];
+  descs[1].textContent = t['settings_notif_desc'];
+  labels[2].textContent = t['settings_anim'];
+  descs[2].textContent = t['settings_anim_desc'];
+  labels[3].textContent = t['settings_update'];
+  descs[3].textContent = t['settings_update_desc'];
+  labels[4].textContent = t['settings_lang'];
+  descs[4].textContent = t['settings_lang_desc'];
+  
+  const settingsBtns = document.querySelectorAll('.settings-btns .btn');
+  settingsBtns[0].textContent = t['settings_save'];
+  settingsBtns[1].textContent = t['settings_reset'];
+  
+  document.querySelectorAll('[onclick="showSection(\'lobby\')"]').forEach(btn => {
+      btn.textContent = t['back_home'];
+  });
+
+  // Contact
+  document.querySelector('#section-contact h2').textContent = t['contact_title'];
+  document.querySelector('#section-contact p').textContent = t['contact_desc'];
+
+  // Hub Buttons
+  document.querySelectorAll('button[onclick="copyHub()"]').forEach(btn => {
+      btn.textContent = t['copy_script'];
+  });
+}
+
+function setLanguage(lang) {
+  localStorage.setItem('redux-lang', lang);
+  updatePageLanguage(lang);
+}
+
+// ---- Gera estrelas no fundo ----
+(function() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left   = Math.random() * 100 + 'vw';
+    s.style.top    = Math.random() * 100 + 'vh';
+    s.style.setProperty('--dur',   (3 + Math.random() * 5) + 's');
+    s.style.setProperty('--delay', (Math.random() * 6) + 's');
+    container.appendChild(s);
+  }
+})();
+
+// ---- Navegação entre seções ----
+function showSection(name) {
+  ['lobby','utility','settings','contact'].forEach(function(s) {
+    var el = document.getElementById('section-' + s);
+    if (el) el.style.display = 'none';
+  });
+  var target = document.getElementById('section-' + name);
+  if (target) target.style.display = 'block';
+
+  // Atualiza nav ativo
+  document.querySelectorAll('nav a').forEach(function(a, idx) {
+    a.classList.remove('active');
+    const tabNames = ['lobby', 'utility', 'settings', 'contact'];
+    if (tabNames[idx] === name) {
+      a.classList.add('active');
+    }
+  });
+  return false;
+}
+
+// ---- Copiar script Redux Hub ----
+function copyHub() {
+  var script = '_G.AutoTranslate = true\n_G.SaveConfig = true\nloadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()';
+  navigator.clipboard.writeText(script).then(function() {
+    const lang = localStorage.getItem('redux-lang') || 'pt-BR';
+    alert(translations[lang]['script_copied']);
+  }).catch(function() {
+    prompt('Copie o script abaixo:', script);
+  });
+}
+
+// ---- Placeholder tema (apenas visual) ----
+function setTheme(t) {
+  const root = document.documentElement;
+  document.querySelectorAll('.theme-btn').forEach(function(b) { b.classList.remove('active'); });
+  
+  const btn = document.querySelector(`button[onclick="setTheme('${t}')"]`);
+  if (btn) btn.classList.add('active');
+
+  if (t === 'neon') {
+    root.style.setProperty('--bg', '#050a18');
+    root.style.setProperty('--card-bg', 'rgba(10, 20, 40, 0.7)');
+    root.style.setProperty('--neon', '#00d4ff');
+    root.style.setProperty('--text', '#ffffff');
+  } else if (t === 'dark') {
+    root.style.setProperty('--bg', '#000000');
+    root.style.setProperty('--card-bg', '#111111');
+    root.style.setProperty('--neon', '#444444');
+    root.style.setProperty('--text', '#eeeeee');
+  } else if (t === 'purple') {
+    root.style.setProperty('--bg', '#1a0525');
+    root.style.setProperty('--card-bg', 'rgba(30, 10, 45, 0.7)');
+    root.style.setProperty('--neon', '#bc13fe');
+    root.style.setProperty('--text', '#f0f0f0');
+  }
+  
+  localStorage.setItem('redux-theme', t);
+}
+
+function saveSettings() {
+    localStorage.setItem('redux-notif', document.getElementById('notif-toggle').checked);
+    localStorage.setItem('redux-anim', document.getElementById('anim-toggle').checked);
+    localStorage.setItem('redux-update', document.getElementById('update-toggle').checked);
+    
+    if (!document.getElementById('anim-toggle').checked) {
+        document.getElementById('stars').style.display = 'none';
+    } else {
+        document.getElementById('stars').style.display = 'block';
+    }
+    
+    const lang = localStorage.getItem('redux-lang') || 'pt-BR';
+    showNotification(translations[lang]['notif_saved']);
+}
+
+function resetSettings() {
+    setTheme('neon');
+    setLanguage('pt-BR');
+    document.getElementById('lang-select').value = 'pt-BR';
+    document.getElementById('notif-toggle').checked = true;
+    document.getElementById('anim-toggle').checked = true;
+    document.getElementById('update-toggle').checked = true;
+    document.getElementById('stars').style.display = 'block';
+    saveSettings();
+}
+
+// Inicialização
+const savedTheme = localStorage.getItem('redux-theme') || 'neon';
+setTheme(savedTheme);
+
+const savedLang = localStorage.getItem('redux-lang') || 'pt-BR';
+setLanguage(savedLang);
+document.getElementById('lang-select').value = savedLang;
+
+if (localStorage.getItem('redux-notif') === 'false') {
+    document.getElementById('notif-toggle').checked = false;
+} else {
+    setTimeout(() => {
+        showNotification(translations[savedLang]['notif_welcome']);
+    }, 1000);
+}
+if (localStorage.getItem('redux-anim') === 'false') {
+    document.getElementById('anim-toggle').checked = false;
+    document.getElementById('stars').style.display = 'none';
+}
+if (localStorage.getItem('redux-update') === 'false') document.getElementById('update-toggle').checked = false;
+</script>
+
+</body>
+</html>
